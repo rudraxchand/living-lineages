@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Living Lineages — For the lineages. For the lands. For our people.</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-bg: #F5F3EF;
+            --text-dark: #1A1A1A;
+            --text-mid: #4A4A4A;
+            --accent: #8B4513;
+            --accent-light: #D2691E;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--primary-bg);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+        
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(245, 243, 239, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem 3rem;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.1);
+        }
+        
+        .nav-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            list-style: none;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+        
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 3rem;
+            text-align: center;
+        }
+        
+        .hero-content h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 300;
+            letter-spacing: -2px;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+        
+        .hero-content .tagline {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--text-mid);
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+        
+        .hero-content .subtitle {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--text-mid);
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            border: 2px solid;
+        }
+        
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+        
+        .btn-primary:hover {
+            background: var(--accent-light);
+            border-color: var(--accent-light);
+        }
+        
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-dark);
+            border-color: var(--text-dark);
+        }
+        
+        .btn-secondary:hover {
+            background: var(--text-dark);
+            color: var(--primary-bg);
+        }
+        
+        /* Section Styling */
+        section {
+            padding: 8rem 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        .section-number {
+            font-size: 0.9rem;
+            color: var(--accent);
+            letter-spacing: 2px;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 300;
+            letter-spacing: -1px;
+            margin-bottom: 2rem;
+        }
+        
+        .content-block {
+            margin-bottom: 4rem;
+        }
+        
+        .content-block h3 {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            margin-bottom: 1rem;
+            font-weight: 500;
+        }
+        
+        .content-block p {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: var(--text-mid);
+            max-width: 800px;
+        }
+        
+        /* Itineraries Grid */
+        .itineraries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .itinerary-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .itinerary-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+        }
+        
+        .itinerary-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        
+        .itinerary-card p {
+            font-size: 1rem;
+            color: var(--text-mid);
+            margin-bottom: 1.5rem;
+        }
+        
+        .itinerary-card a {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 2px solid transparent;
+            transition: border-color 0.3s;
+        }
+        
+        .itinerary-card a:hover {
+            border-bottom-color: var(--accent);
+        }
+        
+        /* Dana Model */
+        .dana-columns {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .dana-tier {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            border-top: 4px solid var(--accent);
+        }
+        
+        .dana-tier h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+        }
+        
+        .dana-tier p {
+            font-size: 0.95rem;
+            color: var(--text-mid);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+            
+            .nav-links {
+                gap: 1rem;
+                font-size: 0.85rem;
+            }
+            
+            section {
+                padding: 4rem 1.5rem;
+            }
+            
+            .hero {
+                padding: 0 1.5rem;
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                width: 100%;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-content">
+            <div class="logo">Living Lineages</div>
+            <ul class="nav-links">
+                <li><a href="#lineages">Living Lineages</a></li>
+                <li><a href="#itineraries">Itineraries</a></li>
+                <li><a href="#rudraksh">Rudraksh Chand</a></li>
+                <li><a href="#press">Red Thread Press</a></li>
+                <li><a href="#dana">Dana Model</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>For the lineages.<br>For the lands.<br>For our people.</h1>
+            <p class="tagline">Ethical India immersions rooted in Dalit, Bahujan, Adivasi,<br>Black and Brown solidarities.</p>
+            <p class="subtitle">Study-centered journeys that center caste literacy, anti-extractive travel, and liberatory contemplative practice.</p>
+            <div class="cta-buttons">
+                <a href="#itineraries" class="btn btn-primary">Explore Itineraries</a>
+                <a href="#rudraksh" class="btn btn-secondary">Work with Rudraksh</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: Living Lineages -->
+    <section id="lineages">
+        <span class="section-number">01 — LIVING LINEAGES</span>
+        <h2>What is Living Lineages?</h2>
+        
+        <div class="content-block">
+            <h3>Ethical Immersions</h3>
+            <p>Living Lineages offers study-centered India immersions that reject extractive tourism and center the knowledge, labor, and leadership of Dalit, Bahujan, Adivasi, and marginalized communities. We create spaces for deep engagement with caste, empire, and liberation through contemplative practice and critical study.</p>
+        </div>
+        
+        <div class="content-block">
+            <h3>Our Commitments</h3>
+            <p>We practice caste literacy as foundational. We move at disability-aware pacing. We center queerness as default, not exception. We pay local scholars, practitioners, and hosts directly and transparently. We build itineraries from pre-trip study to post-trip integration, refusing the logic of spiritual tourism.</p>
+        </div>
+        
+        <div class="content-block">
+            <h3>How Immersions Work</h3>
+            <p>Small cohorts (8-12 people) begin with pre-trip study packets curated by Red Thread Press. On the ground, we work with local hosts—Dalit-Bahujan collectives, independent archivists, movement workers—whose labor shapes the journey. Post-trip integration circles keep the work alive beyond the flight home.</p>
+        </div>
+    </section>
+
+    <!-- Section 2: Itineraries -->
+    <section id="itineraries">
+        <span class="section-number">02 — ITINERARIES</span>
+        <h2>Immersion Offerings</h2>
+        
+        <div class="itineraries-grid">
+            <div class="itinerary-card">
+                <h3>Mumbai: Cities of Caste and Coast</h3>
+                <p>Explore the layered geographies of caste, labor, and resistance in India's commercial capital. From Dalit Panthers archives to mill workers' neighborhoods, from Ambedkar memorials to contemporary art collectives.</p>
+                <a href="#">Join Waitlist →</a>
+            </div>
+            
+            <div class="itinerary-card">
+                <h3>Goa / Konkan: Salt, Sea, and Struggle</h3>
+
+                <p>Journey through coastal landscapes shaped by Portuguese colonialism, caste-based fishing communities, and contemporary movements for land and water rights. Engage with Konkani language politics and Goan liberation struggles.</p>
+                <a href="#">Join Waitlist →</a>
+            </div>
+            
+            <div class="itinerary-card">
+                <h3>North India: Texts, Temples, and Labor</h3>
+                <p>A critical engagement with Brahminical centers of power—Varanasi, Rishikesh, Haridwar—through the lens of Dalit-Bahujan resistance. Study Sanskrit denial and yoga commercialization alongside living liberation movements.</p>
+                <a href="#">Join Waitlist →</a>
+            </div>
+            
+            <div class="itinerary-card">
+                <h3>Kerala: Caste, Coast, and Communism</h3>
+                <p>Navigate Kerala's layered histories of caste-based social reform, communist organizing, and Adivasi land struggles. Engage with matrilineal communities, fishing collectives, and contemporary feminist-Dalit alliances.</p>
+                <a href="#">Join Waitlist →</a>
+            </div>
+            
+            <div class="itinerary-card">
+                <h3>Custom Collaborations</h3>
+                <p>Work directly with Rudraksh to design a bespoke immersion for your organization, collective, or study group. Built around your commitments, capacities, and learning goals.</p>
+                <a href="#rudraksh">Contact →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Rudraksh Chand -->
+    <section id="rudraksh">
+        <span class="section-number">03 — RUDRAKSH CHAND</span>
+        <h2>About</h2>
+        
+        <div class="content-block">
+            <h3>Who is Rudraksh Chand?</h3>
+            <p>Rudraksh Chand is a queer, trans, caste-literate researcher and yoga practitioner working at the intersection of contemplative practice, social theory, and anti-extractive travel. Their work centers Dalit, Bahujan, Adivasi, Black, and Brown solidarities in both academic research and embodied practice.</p>
+        </div>
+        
+        <div class="content-block">
+            <h3>Research & Teaching</h3>
+            <p>Rudraksh researches caste in yoga and contemplative spaces, with a focus on how Brahminical supremacy shapes "wellness" industries globally. They teach workshops on caste literacy, decolonial yoga, and liberatory contemplative practice for movement spaces and academic institutions.</p>
+        </div>
+        
+        <div class="content-block">
+            <h3>Consulting & Collaborations</h3>
+            <p>Available for consulting on caste-aware programming, anti-extractive travel design, and organizational caste literacy training. Rudraksh works with yoga studios, retreat centers, social justice organizations, and academic programs seeking to center marginalized voices and refuse extractive logics.</p>
+            <p style="margin-top: 1.5rem;"><a href="mailto:info@livinglineages.org" style="color: var(--accent); text-decoration: underline;">Invite Rudraksh to collaborate →</a></p>
+        </div>
+    </section>
+
+    <!-- Section 4: Red Thread Press -->
+    <section id="press">
+        <span class="section-number">04 — RED THREAD PRESS</span>
+        <h2>Study Guides & Archives</h2>
+        
+        <div class="content-block">
+            <h3>Accessible Study Materials</h3>
+            <p>Red Thread Press publishes study guides, zines, and reading packets that center Black and Brown scholars, Dalit-Bahujan-Adivasi thinkers, and movement workers. We make critical scholarship accessible beyond the university, refusing the gatekeeping of liberatory knowledge.</p>
+        </div>
+        
+        <div class="content-block">
+            <h3>Pre-Trip Packets</h3>
+            <p>Every Living Lineages immersion begins with a curated study packet: historical context, contemporary analysis, poetry, art, and movement archives. These materials ground the journey in collective study, not tourist consumption.</p>
+        </div>
+        
+        <div class="content-block">
+            <h3>Commission a Guide</h3>
+            <p>Organizations and collectives can commission custom study guides for conferences, retreats, or movement education. We work collaboratively to design resources that serve your community's learning and organizing.</p>
+            <p style="margin-top: 1.5rem;"><a href="mailto:info@livinglineages.org" style="color: var(--accent); text-decoration: underline;">Commission a guide →</a></p>
+        </div>
+    </section>
+
+    <!-- Section 5: Dana Model -->
+    <section id="dana">
+        <span class="section-number">05 — DANA MODEL</span>
+        <h2>Pricing & Reparations</h2>
+        
+        <div class="content-block">
+            <p>Living Lineages uses a tiered dana (gift) model rooted in reparative economics. Rather than fixed pricing, we offer three tiers that redistribute resources from those with wealth and institutional access toward Dalit-Bahujan-Adivasi participants, Global South travelers, and movement workers.</p>
+        </div>
+        
+        <div class="dana-columns">
+            <div class="dana-tier">
+                <h4>Standard Tuition</h4>
+                <p>For individuals with stable income, institutional support, or personal wealth. This tier covers program costs: local hosts, study materials, on-ground logistics, and Living Lineages operations.</p>
+            </div>
+            
+            <div class="dana-tier">
+                <h4>Solidarity Pricing</h4>
+                <p>For individuals who can pay more to directly subsidize others. Solidarity pricing funds the Subsidized tier and supports long-term partnerships with Dalit-Bahujan collectives and movement organizations.</p>
+            </div>
+            
+            <div class="dana-tier">
+                <h4>Subsidized / Reparative</h4>
+                <p>For Dalit-Bahujan-Adivasi participants, Global South travelers, activists, and those with low income. Funded entirely by Solidarity pricing. No applications or means-testing—self-select based on need and community location.</p>
+            </div>
+        </div>
+        
+        <div class="content-block" style="margin-top: 3rem;">
+            <p><a href="#" style="color: var(--accent); text-decoration: underline; font-size: 1.1rem;">Read the full Dana model & transparent budget breakdown →</a></p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="padding: 3rem; text-align: center; color: var(--text-mid); background: rgba(0,0,0,0.02);">
+        <p>&copy; 2025 Living Lineages. For the lineages, for the lands, for our people.</p>
+        <p style="margin-top: 1rem;"><a href="mailto:info@livinglineages.org" style="color: var(--text-mid);">info@livinglineages.org</a></p>
+    </footer>
+
+</body>
+</html>
